@@ -1,3 +1,17 @@
+.wp-copyable {
+  cursor: text;
+  word-break: break-all;
+}
+.wp-inline-link {
+  color: var(--wp-primary);
+  text-decoration: underline;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.wp-inline-link:hover {
+  text-decoration: none;
+}
+
 .admin-shell {
   max-width: 1120px;
   margin: 0 auto;

@@ -1,5 +1,6 @@
 "use client";
 
+import { explorerUrl } from "@wpay/shared";
 import { useCallback, useEffect, useState } from "react";
 import type { WPayApi } from "@wpay/sdk/api";
 import type { RefundRecord } from "@wpay/types";
@@ -8,6 +9,7 @@ import { formatAmount } from "@wpay/hooks/format";
 import { freighterAddress, signWithFreighter } from "@wpay/hooks/freighter";
 import { usePanelState } from "@wpay/hooks/tabs";
 import { TableRegion } from "../components/TableRegion";
+import { TransactionHashCell } from "../components/TransactionHashCell";
 
 export default function Refunds({
   api,
@@ -62,7 +64,16 @@ export default function Refunds({
           previous.includes(refundId) ? previous : [...previous, refundId],
         );
       }
-      setNotice(`Refund approval confirmed on chain: ${submitted.hash}`);
+      setNotice(
+        <div className="wp-row" style={{ gap: 8, alignItems: "center" }}>
+          <span className="wp-muted">Refund approval confirmed on chain:</span>
+          <TransactionHashCell
+            txHash={submitted.hash}
+            networkPassphrase={next.networkPassphrase}
+            label="Refund transaction hash"
+          />
+        </div>,
+      );
       setApproval(null);
       await reload();
     } catch (cause) {

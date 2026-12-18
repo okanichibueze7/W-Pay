@@ -212,3 +212,5 @@ export async function sleep(ms: number): Promise<void> {
 export function assertNever(value: never): never {
   throw new Error(`unexpected value: ${String(value)}`);
 }
+
+export { explorerNetwork, explorerUrl } from "./explorer";

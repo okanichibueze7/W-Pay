@@ -3,10 +3,14 @@
 import { useCallback, useEffect, useState } from "react";
 import type { WPayApi } from "@wpay/sdk/api";
 import type { InvoiceRecord, MerchantRecord } from "@wpay/types";
-import { Alert, Badge, Button, Card, EmptyState, Field, Input, statusTone } from "@wpay/ui";
+import { explorerNetwork } from "@wpay/shared";
+import {
+  Alert, Badge, Button, Card, EmptyState, Field, Input, statusTone
+} from "@wpay/ui";
 import { formatAmount } from "@wpay/hooks/format";
 import { usePanelState } from "@wpay/hooks/tabs";
 import { TableRegion } from "../components/TableRegion";
+import { TransactionHashCell } from "../components/TransactionHashCell";
 import {
   invoiceCheckoutUrl,
   resolveCheckoutBase,
@@ -151,9 +155,10 @@ export default function Invoices({
                   <td>
                     <Badge tone={statusTone(invoice.status)}>{invoice.status}</Badge>
                   </td>
-                  <td className="wp-mono">
-                    {invoice.txHash ? `${invoice.txHash.slice(0, 10)}…` : "—"}
-                  </td>
+                  <TransactionHashCell
+                    txHash={invoice.txHash}
+                    networkPassphrase={explorerNetwork(null)}
+                  />
                   <td>
                     {invoice.status === "OPEN" ? (
                       <Button small variant="secondary" onClick={() => void cancel(invoice.id)}>
